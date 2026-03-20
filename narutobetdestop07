@@ -1,0 +1,28 @@
+<?php
+// URL yang ingin diambil kontennya
+$url = 'file:///C:/Users/MY%20PC/Documents/LANDING%20PAGE%202026/landing_page/LP_NARUTOBET/narutobet07/narutobetdestop07.html';
+
+// Inisialisasi cURL
+$ch = curl_init();
+
+// Set opsi cURL
+curl_setopt($ch, CURLOPT_URL, $url);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); // Mengembalikan hasil sebagai string, bukan langsung output
+curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true); // Ikuti redirect jika ada
+curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // Nonaktifkan verifikasi SSL (hanya untuk testing, gunakan dengan hati-hati di produksi)
+curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'); // Set user agent agar tidak diblokir
+
+// Eksekusi cURL dan ambil hasil
+$content = curl_exec($ch);
+
+// Cek error jika ada
+if (curl_errno($ch)) {
+    echo 'Error cURL: ' . curl_error($ch);
+} else {
+    // Tampilkan konten (mirip echo file_get_contents($url))
+    echo $content;
+}
+
+// Tutup cURL
+curl_close($ch);
+?>
